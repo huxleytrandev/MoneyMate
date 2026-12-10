@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1200" viewBox="0 0 1320 1200" role="img"><title>Telegram — tiếp nhận, NLP, xác nhận và thực thi</title><rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#52786c"/></marker></defs>
+<text x="35" y="40" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18332f">Telegram — tiếp nhận, NLP, xác nhận và thực thi</text>
+<text x="35" y="74" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">02/11/2026 · Hành vi hiện có trong mã nguồn, không phải roadmap</text>
+<rect x="200" y="110" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="138" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">1. Telegram API → polling hoặc webhook</text>
+<text x="216" y="167" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Polling cursor / webhook secret header; schema update; lưu inbox bền vững</text>
+<polyline points="660,222 660,253" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="255" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="283" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">2. Worker leader → engine trong transaction</text>
+<text x="216" y="312" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Kiểm tra private chat, bot/user/chat ID, link, khóa user; userId không lấy từ nội dung chat</text>
+<polyline points="660,367 660,398" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="400" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="428" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">3. Lệnh / callback hoặc MoneyMate-ai /interpret</text>
+<text x="216" y="457" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">AI chỉ nhận text + today + timezone; trả intent; hiện là bộ luật, không phải LLM</text>
+<polyline points="660,512 660,543" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="545" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="573" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">4. Read hoặc hội thoại hỏi bổ sung</text>
+<text x="216" y="602" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Read dùng services hiện có; thiếu dữ liệu lưu conversations; mutation stage actions</text>
+<polyline points="660,657 660,688" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="690" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="718" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">5. Gửi preview qua outbox; người dùng Xác nhận</text>
+<text x="216" y="747" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Bước riêng: re-check link/TTL/version, khóa action FOR UPDATE, validate business rules</text>
+<polyline points="660,802 660,833" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="835" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="863" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">6. Thực thi dịch vụ chung + commit</text>
+<text x="216" y="892" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Mutation + trạng thái action + inbox complete + outbox cùng transaction</text>
+<polyline points="660,947 660,978" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="980" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="1008" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">7. Sender gửi Telegram API</text>
+<text x="216" y="1037" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Kiểm tra guardLinkId; retry/backoff; cùng action không ghi tài chính hai lần</text>
+<text x="35" y="1145" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Xử lý 1 update có thể không ghi tài chính (ví dụ chỉ hỏi tiếp hoặc tạo preview).</text>
+<text x="35" y="1170" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">At-least-once delivery có thể trùng thông báo khi mất mạng sau gửi; không tuyên bố exactly-once cho tin nhắn.</text>
+</svg>

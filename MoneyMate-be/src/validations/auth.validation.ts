@@ -5,7 +5,11 @@ export const emailValidation = z
   .trim()
   .toLowerCase()
   .max(254)
-  .pipe(z.email('Email chưa hợp lệ.'));
+  .pipe(z.email('Email chưa hợp lệ.'))
+  .refine(
+    (value) => !value.endsWith('@telegram.moneymate.invalid'),
+    'Hãy dùng email thật của bạn.',
+  );
 export const passwordValidation = z
   .string()
   .min(USER.passwordMin, 'Mật khẩu cần ít nhất 12 ký tự.')

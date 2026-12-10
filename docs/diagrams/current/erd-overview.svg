@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1780" viewBox="0 0 2100 1780" role="img"><title>MoneyMate · Quan hệ toàn bộ 19 bảng</title><rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#52786c"/></marker></defs>
+<text x="35" y="40" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18332f">MoneyMate · Quan hệ toàn bộ 19 bảng</text>
+<text x="35" y="74" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Mũi tên: bảng con → bảng cha (FK) · Nét đậm không biểu thị luồng thực thi · Chi tiết khóa ghép xem ERD theo nhóm</text>
+<polyline points="770,390 770,355 1060,355 1060,215" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="770,1270 770,1235 1060,1235 1060,215" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="770,1270 770,1235 770,1235 770,495" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1290,390 1290,355 1060,355 1060,215" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="260,390 260,355 1060,355 1060,215" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1290,980 1290,945 1060,945 1060,215" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="260,980 260,945 1060,945 1060,215" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="260,980 260,945 260,945 260,495" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1290,690 1290,655 1060,655 1060,215" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1790,1270 1790,1235 1790,1235 1790,495" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1790,980 1790,945 1790,945 1790,495" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="260,1450 260,1415 1060,1415 1060,215" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1790,390 1790,355 1060,355 1060,215" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="1790,690 1790,655 1060,655 1060,215" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="770,1450 770,1415 1060,1415 1060,215" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="770,690 770,655 1060,655 1060,215" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="770,690 770,655 260,655 260,795" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="770,690 770,655 770,655 770,495" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="260,690 260,655 1060,655 1060,215" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="260,690 260,655 260,655 260,495" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="770,980 770,945 1060,945 1060,215" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="770,980 770,945 770,945 770,495" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="770,980 770,945 770,945 770,495" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="590" y="390" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="606" y="418" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">asset_accounts</text>
+<text x="606" y="447" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: id</text>
+<text x="606" y="470" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: user_id</text>
+<rect x="590" y="1270" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="606" y="1298" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">asset_adjustments</text>
+<text x="606" y="1327" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: id</text>
+<text x="606" y="1350" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: user_id, asset_account_id</text>
+<rect x="1110" y="390" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="1126" y="418" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">auth_accounts</text>
+<text x="1126" y="447" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: id</text>
+<text x="1126" y="470" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: user_id</text>
+<rect x="1110" y="1270" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="1126" y="1298" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">auth_verifications</text>
+<text x="1126" y="1327" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: id</text>
+<text x="1126" y="1350" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: không có</text>
+<rect x="80" y="390" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="96" y="418" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">categories</text>
+<text x="96" y="447" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: id</text>
+<text x="96" y="470" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: user_id</text>
+<rect x="1110" y="980" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="1126" y="1008" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">sessions</text>
+<text x="1126" y="1037" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: id</text>
+<text x="1126" y="1060" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: user_id</text>
+<rect x="80" y="980" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="96" y="1008" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">monthly_category_plans</text>
+<text x="96" y="1037" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: id</text>
+<text x="96" y="1060" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: user_id, category_id, kind</text>
+<rect x="1110" y="690" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="1126" y="718" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">auth_sessions</text>
+<text x="1126" y="747" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: id</text>
+<text x="1126" y="770" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: user_id</text>
+<rect x="1610" y="1270" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="1626" y="1298" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">telegram_actions</text>
+<text x="1626" y="1327" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: id</text>
+<text x="1626" y="1350" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: link_id</text>
+<rect x="1610" y="1450" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="1626" y="1478" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">telegram_bot_state</text>
+<text x="1626" y="1507" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: bot_id</text>
+<text x="1626" y="1530" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: không có</text>
+<rect x="1610" y="980" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="1626" y="1008" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">telegram_conversations</text>
+<text x="1626" y="1037" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: link_id</text>
+<text x="1626" y="1060" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: link_id</text>
+<rect x="80" y="1450" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="96" y="1478" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">telegram_inbox</text>
+<text x="96" y="1507" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: bot_id + update_id</text>
+<text x="96" y="1530" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: user_id</text>
+<rect x="1610" y="390" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="1626" y="418" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">telegram_links</text>
+<text x="1626" y="447" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: id</text>
+<text x="1626" y="470" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: user_id</text>
+<rect x="1610" y="690" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="1626" y="718" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">telegram_link_requests</text>
+<text x="1626" y="747" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: id</text>
+<text x="1626" y="770" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: user_id</text>
+<rect x="590" y="1450" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="606" y="1478" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">telegram_outbox</text>
+<text x="606" y="1507" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: id</text>
+<text x="606" y="1530" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: user_id</text>
+<rect x="590" y="690" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="606" y="718" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">transaction_allocations</text>
+<text x="606" y="747" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: id</text>
+<text x="606" y="770" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: user_id, transaction_id, asset_a…</text>
+<rect x="80" y="690" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="96" y="718" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">transactions</text>
+<text x="96" y="747" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: id</text>
+<text x="96" y="770" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: user_id, category_id, kind</text>
+<rect x="590" y="980" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="606" y="1008" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">transfers</text>
+<text x="606" y="1037" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: id</text>
+<text x="606" y="1060" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: user_id, from_asset_account_id, …</text>
+<rect x="880" y="110" width="360" height="105" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="896" y="138" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">users</text>
+<text x="896" y="167" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">PK: id</text>
+<text x="896" y="190" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK: không có</text>
+<text x="35" y="1727" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">Quan hệ 1–N là mặc định; users–telegram_links và users–link_requests tối đa 1; link–conversation tối đa 1.</text>
+</svg>

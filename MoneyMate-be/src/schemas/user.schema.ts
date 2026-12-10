@@ -21,3 +21,5 @@ export const updateUserSchema = z
     'Cần mật khẩu hiện tại khi đổi email hoặc mật khẩu.',
   );
 export const deleteUserSchema = z.strictObject({ password: z.string().min(1).max(128) });
+
+export const setInitialPasswordSchema = z.strictObject({ newPassword: passwordValidation });

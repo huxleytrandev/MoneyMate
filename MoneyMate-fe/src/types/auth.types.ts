@@ -24,3 +24,14 @@ export interface ProfileInput {
   currentPassword?: string;
   newPassword?: string;
 }
+
+export type AuthFormMode = 'login' | 'register';
+export type AuthFormValues = RegisterInput;
+export interface AuthSubmission {
+  mode: AuthFormMode;
+  values: AuthFormValues;
+  actions: {
+    login: (input: LoginInput) => Promise<AuthResult>;
+    register: (input: RegisterInput) => Promise<AuthResult>;
+  };
+}

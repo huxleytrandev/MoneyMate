@@ -1,51 +1,57 @@
+import { useRef, useState } from 'react';
 import { useAuth } from '@/hooks/useAuth';
-import { loginSchema, registerSchema } from '@/schemas/auth.schema';
 import * as authService from '@/services/auth.service';
-import { useState } from 'react';
-export function useAuthForm(mode: 'login' | 'register') {
+import {
+  emptyAuthValues,
+  validateAuthForm,
+  visibleAuthErrors,
+  submitValidatedAuth,
+  type AuthFormMode,
+  type AuthFormValues,
+} from '@/helpers/auth-form';
+export function useAuthForm(mode: AuthFormMode) {
   const { establish } = useAuth();
-  const [values, setValues] = useState({
-    displayName: '',
-    email: '',
-    password: '',
-    confirmPassword: '',
-  });
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [values, setValues] = useState<AuthFormValues>({ ...emptyAuthValues });
+  const [touched, setTouched] = useState<Partial<Record<keyof AuthFormValues, boolean>>>({});
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
-  const setField = (key: keyof typeof values, value: string) => {
-    setValues((valueValue) => ({ ...valueValue, [key]: value }));
-    setErrors((failure) => ({ ...failure, [key]: '' }));
+  const submitting = useRef(false);
+  const validation = validateAuthForm(mode, values);
+  const errors = visibleAuthErrors(validation.errors, touched);
+  function touchField(field: keyof AuthFormValues) {
+    setTouched((current) => ({ ...current, [field]: true }));
+  }
+  function setField(field: keyof AuthFormValues, value: string) {
+    setValues((current) => ({ ...current, [field]: value }));
+    touchField(field);
     setMessage('');
-  };
+  }
   async function submit() {
-    const result = (mode === 'login' ? loginSchema : registerSchema).safeParse(values);
-    if (!result.success) {
-      const next: Record<string, string> = {};
-      result.error.issues.forEach((failure) => {
-        const key = String(failure.path[0]);
-        next[key] ??= failure.message;
-      });
-      setErrors(next);
-      return;
-    }
-    setErrors({});
+    if (submitting.current) return;
+    setTouched({ email: true, password: true, displayName: true, confirmPassword: true });
+    if (!validateAuthForm(mode, values).valid) return;
+    submitting.current = true;
     setBusy(true);
     setMessage('');
     try {
-      const response =
-        mode === 'login'
-          ? await authService.login(result.data)
-          : await authService.register({ ...values, ...result.data });
-      await establish(response);
-    } catch (failure) {
-      setMessage(
-        failure instanceof Error ? failure.message : 'Không thể kết nối. Vui lòng thử lại.',
-      );
+      await establish(await submitValidatedAuth({ mode, values, actions: authService }));
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Không thể kết nối. Vui lòng thử lại.');
     } finally {
+      submitting.current = false;
       setBusy(false);
-      setValues((value) => ({ ...value, password: '', confirmPassword: '' }));
+      setValues((current) => ({ ...current, password: '', confirmPassword: '' }));
+      setTouched((current) => ({ ...current, password: false, confirmPassword: false }));
     }
   }
-  return { values, errors, message, busy, setField, submit };
+  return {
+    values,
+    errors,
+    message,
+    busy,
+    setField,
+    touchField,
+    submit,
+    canSubmit: validation.valid && !busy,
+  };
 }

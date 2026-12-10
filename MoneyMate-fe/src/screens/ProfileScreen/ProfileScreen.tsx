@@ -6,6 +6,7 @@ import { ScreenTemplate } from '@/components/templates/ScreenTemplate';
 import { Button } from '@/components/atoms/Button';
 import { ConfirmDialog } from '@/components/molecules/ConfirmDialog';
 import { ConfirmActionButton } from '@/components/molecules/ConfirmActionButton';
+import { SocialAccountCard } from '@/components/organisms/SocialAccountCard';
 import { TelegramConnectionCard } from '@/components/organisms/TelegramConnectionCard';
 import { ProfileForm } from '@/components/organisms/ProfileForm';
 import { PersonalProfileFields } from '@/components/organisms/PersonalProfileFields';
@@ -37,7 +38,7 @@ export default function ProfileScreen() {
           onPress={() => (navigation.canGoBack() ? navigation.goBack() : router.replace('/home'))}
         />
       </View>
-      <Text style={ui.body}>{session?.email}</Text>
+      <Text style={ui.body}>{session?.email || 'Chưa bổ sung email'}</Text>
       {model.loading ? <ActivityIndicator /> : <PersonalProfileFields model={model} />}
       {!!model.error && (
         <Text accessibilityRole="alert" style={ui.error}>
@@ -52,6 +53,7 @@ export default function ProfileScreen() {
           {model.message}
         </Text>
       )}
+      <SocialAccountCard disabled={model.busy || model.dirty} />
       <TelegramConnectionCard disabled={model.busy || model.dirty} />
       <View style={ui.card}>
         <Text style={ui.heading}>Tài khoản và bảo mật</Text>

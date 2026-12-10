@@ -1,0 +1,322 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2070" height="1839" viewBox="0 0 2070 1839" role="img"><title>MoneyMate · ERD finance · 02/11/2026</title><rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#52786c"/></marker></defs>
+<text x="35" y="40" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18332f">MoneyMate · ERD finance · 02/11/2026</text>
+<text x="35" y="74" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Nền trắng · PK/FK theo schema 0010_snapshot.json · Mũi tên tham chiếu được ghi tại chân mỗi bảng để tránh đường chồng cột</text>
+<rect x="35" y="112" width="650" height="483" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="35" y="112" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="51" y="145" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">users</text>
+<text x="51" y="191" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="340" y="191" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="572" y="191" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="51" y="218" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">email</text>
+<text x="340" y="218" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">varchar(254)</text>
+<text x="572" y="218" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="245" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">display_name</text>
+<text x="340" y="245" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">varchar(100)</text>
+<text x="572" y="245" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="272" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">email_verified</text>
+<text x="340" y="272" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">boolean</text>
+<text x="572" y="272" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="299" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">image</text>
+<text x="340" y="299" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="299" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="326" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">gender</text>
+<text x="340" y="326" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="326" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="353" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">date_of_birth</text>
+<text x="340" y="353" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">date</text>
+<text x="572" y="353" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="380" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">avatar_data</text>
+<text x="340" y="380" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="380" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="407" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">password_hash</text>
+<text x="340" y="407" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="407" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="434" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">timezone</text>
+<text x="340" y="434" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="434" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="461" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="340" y="461" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="461" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="488" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">updated_at</text>
+<text x="340" y="488" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="488" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<rect x="715" y="112" width="650" height="483" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="715" y="112" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="731" y="145" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">asset_accounts</text>
+<text x="731" y="191" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="1020" y="191" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1252" y="191" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="731" y="218" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">user_id</text>
+<text x="1020" y="218" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1252" y="218" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="731" y="245" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">name</text>
+<text x="1020" y="245" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">varchar(100)</text>
+<text x="1252" y="245" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="272" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">type</text>
+<text x="1020" y="272" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="272" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="299" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">opening_value</text>
+<text x="1020" y="299" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">bigint</text>
+<text x="1252" y="299" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="326" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">opening_at</text>
+<text x="1020" y="326" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="326" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="353" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">note</text>
+<text x="1020" y="353" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="353" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="731" y="380" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">is_archived</text>
+<text x="1020" y="380" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">boolean</text>
+<text x="1252" y="380" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="407" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="1020" y="407" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="407" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="434" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">updated_at</text>
+<text x="1020" y="434" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="434" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="461" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">version</text>
+<text x="1020" y="461" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">integer</text>
+<text x="1252" y="461" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="488" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">deleted_at</text>
+<text x="1020" y="488" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="488" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="731" y="527" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id)</text>
+<text x="731" y="543" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ users(id) · restrict</text>
+<rect x="1395" y="112" width="650" height="483" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="1395" y="112" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="1411" y="145" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">categories</text>
+<text x="1411" y="191" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="1700" y="191" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1932" y="191" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="1411" y="218" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">user_id</text>
+<text x="1700" y="218" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1932" y="218" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="1411" y="245" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">name</text>
+<text x="1700" y="245" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">varchar(100)</text>
+<text x="1932" y="245" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="272" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">kind</text>
+<text x="1700" y="272" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1932" y="272" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="299" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">icon</text>
+<text x="1700" y="299" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">varchar(50)</text>
+<text x="1932" y="299" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="1411" y="326" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">color</text>
+<text x="1700" y="326" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">varchar(7)</text>
+<text x="1932" y="326" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="1411" y="353" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">sort_order</text>
+<text x="1700" y="353" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">integer</text>
+<text x="1932" y="353" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="380" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">is_archived</text>
+<text x="1700" y="380" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">boolean</text>
+<text x="1932" y="380" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="407" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="1700" y="407" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1932" y="407" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="434" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">updated_at</text>
+<text x="1700" y="434" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1932" y="434" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="461" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">version</text>
+<text x="1700" y="461" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">integer</text>
+<text x="1932" y="461" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="488" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">deleted_at</text>
+<text x="1700" y="488" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1932" y="488" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="1411" y="527" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id)</text>
+<text x="1411" y="543" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ users(id) · restrict</text>
+<rect x="35" y="630" width="650" height="518" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="35" y="630" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="51" y="663" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">monthly_category_plans</text>
+<text x="51" y="709" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="340" y="709" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="572" y="709" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="51" y="736" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">user_id</text>
+<text x="340" y="736" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="572" y="736" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="51" y="763" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">category_id</text>
+<text x="340" y="763" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="572" y="763" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="51" y="790" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">kind</text>
+<text x="340" y="790" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="790" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="51" y="817" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">month</text>
+<text x="340" y="817" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">date</text>
+<text x="572" y="817" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="844" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">planned_amount</text>
+<text x="340" y="844" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">bigint</text>
+<text x="572" y="844" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="871" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">note</text>
+<text x="340" y="871" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="871" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="898" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="340" y="898" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="898" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="925" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">updated_at</text>
+<text x="340" y="925" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="925" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="952" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">version</text>
+<text x="340" y="952" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">integer</text>
+<text x="572" y="952" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="979" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">deleted_at</text>
+<text x="340" y="979" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="979" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="1018" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id)</text>
+<text x="51" y="1034" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ users(id) · restrict</text>
+<text x="51" y="1053" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id, category_id, kind)</text>
+<text x="51" y="1069" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ categories(user_id, id, kind) · restrict</text>
+<rect x="715" y="630" width="650" height="518" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="715" y="630" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="731" y="663" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">transactions</text>
+<text x="731" y="709" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="1020" y="709" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1252" y="709" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="731" y="736" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">user_id</text>
+<text x="1020" y="736" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1252" y="736" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="731" y="763" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">category_id</text>
+<text x="1020" y="763" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1252" y="763" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="731" y="790" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">kind</text>
+<text x="1020" y="790" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="790" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="731" y="817" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">amount</text>
+<text x="1020" y="817" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">bigint</text>
+<text x="1252" y="817" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="844" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">title</text>
+<text x="1020" y="844" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">varchar(200)</text>
+<text x="1252" y="844" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="871" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">note</text>
+<text x="1020" y="871" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="871" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="731" y="898" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">occurred_at</text>
+<text x="1020" y="898" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="898" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="925" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="1020" y="925" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="925" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="952" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">updated_at</text>
+<text x="1020" y="952" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="952" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="979" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">version</text>
+<text x="1020" y="979" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">integer</text>
+<text x="1252" y="979" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="1006" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">deleted_at</text>
+<text x="1020" y="1006" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="1006" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="731" y="1045" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id)</text>
+<text x="731" y="1061" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ users(id) · restrict</text>
+<text x="731" y="1080" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id, category_id, kind)</text>
+<text x="731" y="1096" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ categories(user_id, id, kind) · restrict</text>
+<rect x="1395" y="630" width="650" height="518" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="1395" y="630" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="1411" y="663" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">transaction_allocations</text>
+<text x="1411" y="709" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="1700" y="709" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1932" y="709" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="1411" y="736" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">user_id</text>
+<text x="1700" y="736" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1932" y="736" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="1411" y="763" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">transaction_id</text>
+<text x="1700" y="763" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1932" y="763" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="1411" y="790" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">asset_account_id</text>
+<text x="1700" y="790" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1932" y="790" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="1411" y="817" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">amount</text>
+<text x="1700" y="817" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">bigint</text>
+<text x="1932" y="817" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="844" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="1700" y="844" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1932" y="844" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="871" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">updated_at</text>
+<text x="1700" y="871" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1932" y="871" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="910" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id)</text>
+<text x="1411" y="926" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ users(id) · restrict</text>
+<text x="1411" y="945" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id, transaction_id)</text>
+<text x="1411" y="961" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ transactions(user_id, id) · restrict</text>
+<text x="1411" y="980" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id, asset_account_id)</text>
+<text x="1411" y="996" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ asset_accounts(user_id, id) · restrict</text>
+<rect x="35" y="1183" width="650" height="526" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="35" y="1183" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="51" y="1216" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">transfers</text>
+<text x="51" y="1262" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="340" y="1262" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="572" y="1262" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="51" y="1289" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">user_id</text>
+<text x="340" y="1289" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="572" y="1289" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="51" y="1316" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">from_asset_account_id</text>
+<text x="340" y="1316" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="572" y="1316" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="51" y="1343" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">to_asset_account_id</text>
+<text x="340" y="1343" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="572" y="1343" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="51" y="1370" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">amount</text>
+<text x="340" y="1370" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">bigint</text>
+<text x="572" y="1370" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="1397" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">occurred_at</text>
+<text x="340" y="1397" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="1397" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="1424" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">note</text>
+<text x="340" y="1424" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="1424" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="1451" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="340" y="1451" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="1451" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="1478" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">updated_at</text>
+<text x="340" y="1478" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="1478" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="1505" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">version</text>
+<text x="340" y="1505" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">integer</text>
+<text x="572" y="1505" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="1532" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">deleted_at</text>
+<text x="340" y="1532" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="1532" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="1571" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id)</text>
+<text x="51" y="1587" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ users(id) · restrict</text>
+<text x="51" y="1606" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id, from_asset_account_id)</text>
+<text x="51" y="1622" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ asset_accounts(user_id, id) · restrict</text>
+<text x="51" y="1641" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id, to_asset_account_id)</text>
+<text x="51" y="1657" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ asset_accounts(user_id, id) · restrict</text>
+<rect x="715" y="1183" width="650" height="526" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="715" y="1183" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="731" y="1216" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">asset_adjustments</text>
+<text x="731" y="1262" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="1020" y="1262" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1252" y="1262" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="731" y="1289" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">user_id</text>
+<text x="1020" y="1289" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1252" y="1289" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="731" y="1316" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">asset_account_id</text>
+<text x="1020" y="1316" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1252" y="1316" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="731" y="1343" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">delta_amount</text>
+<text x="1020" y="1343" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">bigint</text>
+<text x="1252" y="1343" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="1370" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">reason</text>
+<text x="1020" y="1370" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="1370" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="1397" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">note</text>
+<text x="1020" y="1397" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="1397" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="1424" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">occurred_at</text>
+<text x="1020" y="1424" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="1424" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="1451" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="1020" y="1451" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="1451" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="1478" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">updated_at</text>
+<text x="1020" y="1478" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="1478" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="1505" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">version</text>
+<text x="1020" y="1505" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">integer</text>
+<text x="1252" y="1505" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="1532" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">deleted_at</text>
+<text x="1020" y="1532" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="1532" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="731" y="1571" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id)</text>
+<text x="731" y="1587" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ users(id) · restrict</text>
+<text x="731" y="1606" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id, asset_account_id)</text>
+<text x="731" y="1622" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ asset_accounts(user_id, id) · restrict</text>
+<text x="35" y="1759" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#18332f">PK ghép/UQ/CHECK/index và ý nghĩa từng cột: docs/database-reference.md. Cardinality đầy đủ: erd-finance.mmd.</text>
+<text x="35" y="1787" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#18332f">users xuất hiện ở nhiều nhóm nhưng là cùng một bảng. auth_verifications và telegram_bot_state không có FK user.</text>
+</svg>

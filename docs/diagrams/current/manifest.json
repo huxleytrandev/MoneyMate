@@ -1,0 +1,22 @@
+{
+  "asOf": "2026-11-02",
+  "snapshot": "0010_snapshot.json",
+  "sha256": "7065f10fc661db5467490068f62781cda2d8fa0f3233e82aa1881b405a125bee",
+  "tables": 19,
+  "columns": 169,
+  "foreignKeys": 23,
+  "images": [
+    "system-context.svg",
+    "dfd-level-1.svg",
+    "erd-overview.svg",
+    "erd-finance.svg",
+    "erd-auth.svg",
+    "erd-telegram.svg",
+    "flow-auth.svg",
+    "flow-crud.svg",
+    "flow-statistics.svg",
+    "flow-telegram-link.svg",
+    "flow-telegram-execute.svg",
+    "flow-delete-account.svg"
+  ]
+}

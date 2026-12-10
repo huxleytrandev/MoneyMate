@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="910" viewBox="0 0 1320 910" role="img"><title>Đăng ký / đăng nhập / phiên</title><rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#52786c"/></marker></defs>
+<text x="35" y="40" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18332f">Đăng ký / đăng nhập / phiên</text>
+<text x="35" y="74" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">02/11/2026 · Hành vi hiện có trong mã nguồn, không phải roadmap</text>
+<rect x="200" y="110" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="138" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">1. React Native / Web</text>
+<text x="216" y="167" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">AuthProvider → authClient (Better Auth SDK + Expo plugin)</text>
+<polyline points="660,222 660,253" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="255" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="283" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">2. POST /api/auth/sign-up/email hoặc sign-in/email</text>
+<text x="216" y="312" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Better Auth nhận request stream trước express.json; validate auth hooks</text>
+<polyline points="660,367 660,398" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="400" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="428" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">3. Drizzle adapter → PostgreSQL</text>
+<text x="216" y="457" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">users + auth_accounts + auth_sessions; đăng ký seed danh mục mặc định</text>
+<polyline points="660,512 660,543" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="545" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="573" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">4. Phiên thư viện quản lý</text>
+<text x="216" y="602" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Web: cookie HttpOnly; native: Expo plugin + SecureStore; không có JWT tự viết</text>
+<polyline points="660,657 660,688" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="690" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="718" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">5. Các API nghiệp vụ</text>
+<text x="216" y="747" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">browserOrigin + requireAuth → server xác định userId → owner-scoped service</text>
+<text x="35" y="855" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">auth_verifications là cấu trúc hỗ trợ; không suy ra hệ thống đã có gửi email/OAuth.</text>
+<text x="35" y="880" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">sessions và users.password_hash là legacy; không phải đường xác thực đang chạy.</text>
+</svg>

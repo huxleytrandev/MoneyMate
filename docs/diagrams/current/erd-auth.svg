@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2070" height="1081" viewBox="0 0 2070 1081" role="img"><title>MoneyMate · ERD auth · 02/11/2026</title><rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#52786c"/></marker></defs>
+<text x="35" y="40" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18332f">MoneyMate · ERD auth · 02/11/2026</text>
+<text x="35" y="74" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Nền trắng · PK/FK theo schema 0010_snapshot.json · Mũi tên tham chiếu được ghi tại chân mỗi bảng để tránh đường chồng cột</text>
+<rect x="35" y="112" width="650" height="510" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="35" y="112" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="51" y="145" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">users</text>
+<text x="51" y="191" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="340" y="191" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="572" y="191" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="51" y="218" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">email</text>
+<text x="340" y="218" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">varchar(254)</text>
+<text x="572" y="218" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="245" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">display_name</text>
+<text x="340" y="245" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">varchar(100)</text>
+<text x="572" y="245" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="272" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">email_verified</text>
+<text x="340" y="272" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">boolean</text>
+<text x="572" y="272" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="299" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">image</text>
+<text x="340" y="299" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="299" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="326" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">gender</text>
+<text x="340" y="326" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="326" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="353" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">date_of_birth</text>
+<text x="340" y="353" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">date</text>
+<text x="572" y="353" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="380" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">avatar_data</text>
+<text x="340" y="380" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="380" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="407" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">password_hash</text>
+<text x="340" y="407" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="407" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="434" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">timezone</text>
+<text x="340" y="434" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="434" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="461" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="340" y="461" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="461" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="488" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">updated_at</text>
+<text x="340" y="488" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="488" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<rect x="715" y="112" width="650" height="510" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="715" y="112" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="731" y="145" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">auth_accounts</text>
+<text x="731" y="191" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="1020" y="191" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1252" y="191" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="731" y="218" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">user_id</text>
+<text x="1020" y="218" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1252" y="218" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="731" y="245" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">account_id</text>
+<text x="1020" y="245" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="245" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="272" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">provider_id</text>
+<text x="1020" y="272" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="272" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="299" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">password</text>
+<text x="1020" y="299" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="299" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="731" y="326" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">access_token</text>
+<text x="1020" y="326" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="326" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="731" y="353" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">refresh_token</text>
+<text x="1020" y="353" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="353" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="731" y="380" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">id_token</text>
+<text x="1020" y="380" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="380" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="731" y="407" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">access_token_expires_at</text>
+<text x="1020" y="407" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="407" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="731" y="434" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">refresh_token_expires_at</text>
+<text x="1020" y="434" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="434" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="731" y="461" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">scope</text>
+<text x="1020" y="461" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="461" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="731" y="488" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="1020" y="488" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="488" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="515" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">updated_at</text>
+<text x="1020" y="515" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="515" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="554" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id)</text>
+<text x="731" y="570" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ users(id) · cascade</text>
+<rect x="1395" y="112" width="650" height="510" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="1395" y="112" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="1411" y="145" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">auth_sessions</text>
+<text x="1411" y="191" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="1700" y="191" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1932" y="191" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="1411" y="218" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">user_id</text>
+<text x="1700" y="218" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1932" y="218" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="1411" y="245" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">token</text>
+<text x="1700" y="245" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1932" y="245" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="272" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">expires_at</text>
+<text x="1700" y="272" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1932" y="272" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="299" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">ip_address</text>
+<text x="1700" y="299" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1932" y="299" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="1411" y="326" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">user_agent</text>
+<text x="1700" y="326" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1932" y="326" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="1411" y="353" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="1700" y="353" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1932" y="353" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="380" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">updated_at</text>
+<text x="1700" y="380" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1932" y="380" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="419" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id)</text>
+<text x="1411" y="435" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ users(id) · cascade</text>
+<rect x="35" y="657" width="650" height="294" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="35" y="657" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="51" y="690" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">auth_verifications</text>
+<text x="51" y="736" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="340" y="736" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="572" y="736" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="51" y="763" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">identifier</text>
+<text x="340" y="763" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="763" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="790" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">value</text>
+<text x="340" y="790" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="790" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="817" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">expires_at</text>
+<text x="340" y="817" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="817" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="844" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="340" y="844" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="844" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="871" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">updated_at</text>
+<text x="340" y="871" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="871" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<rect x="715" y="657" width="650" height="294" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="715" y="657" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="731" y="690" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">sessions</text>
+<text x="731" y="736" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="1020" y="736" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1252" y="736" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="731" y="763" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">user_id</text>
+<text x="1020" y="763" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1252" y="763" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="731" y="790" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">token_hash</text>
+<text x="1020" y="790" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="790" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="817" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">expires_at</text>
+<text x="1020" y="817" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="817" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="844" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="1020" y="844" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="844" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="883" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id)</text>
+<text x="731" y="899" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ users(id) · cascade</text>
+<text x="35" y="1001" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#18332f">PK ghép/UQ/CHECK/index và ý nghĩa từng cột: docs/database-reference.md. Cardinality đầy đủ: erd-auth.mmd.</text>
+<text x="35" y="1029" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#18332f">users xuất hiện ở nhiều nhóm nhưng là cùng một bảng. auth_verifications và telegram_bot_state không có FK user.</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1190" viewBox="0 0 1720 1190" role="img"><title>MoneyMate · System context &amp; data stores</title><rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#52786c"/></marker></defs>
+<text x="35" y="40" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18332f">MoneyMate · System context &amp; data stores</text>
+<text x="35" y="74" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Native/Web + Backend + AI + Telegram + PostgreSQL/Supabase · 02/11/2026 · Nền trắng</text>
+<polyline points="440,235 630,235" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="449" y="226" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">HTTPS / JSON</text>
+<polyline points="440,700 630,700" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="449" y="691" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">Bot API / webhook</text>
+<polyline points="1020,320 1240,320" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1029" y="311" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">SQL / transaction</text>
+<polyline points="1020,710 1240,710" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="1029" y="701" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">HTTP: text → intent</text>
+<polyline points="820,800 820,900 410,900 410,790" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="829" y="891" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">outbox → Telegram API</text>
+<rect x="60" y="145" width="380" height="220" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="76" y="173" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">MoneyMate-fe</text>
+<text x="76" y="202" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">React Native + Expo Router</text>
+<text x="76" y="225" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Atomic components → hooks/providers</text>
+<text x="76" y="248" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Schemas + types + API services</text>
+<text x="76" y="271" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">SecureStore / cookie thư viện</text>
+<text x="76" y="294" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Cache tháng trong bộ nhớ</text>
+<rect x="60" y="580" width="380" height="210" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="76" y="608" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">Telegram platform</text>
+<text x="76" y="637" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Private chat, numeric user/chat ID</text>
+<text x="76" y="660" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Tin nhắn / callback / ảnh JPEG</text>
+<text x="76" y="683" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Không chứa phiên Better Auth</text>
+<text x="76" y="706" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Người dùng xác nhận mutation</text>
+<rect x="630" y="145" width="390" height="655" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="646" y="173" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">MoneyMate-be</text>
+<text x="646" y="202" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Express + Helmet + CORS</text>
+<text x="646" y="225" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Better Auth + Expo plugin</text>
+<text x="646" y="248" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Middleware → controller</text>
+<text x="646" y="271" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Service → repository → Drizzle</text>
+<text x="646" y="294" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f"></text>
+<text x="646" y="317" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Financial writes: user lock + version</text>
+<text x="646" y="340" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Financial reads: SQL aggregate/page</text>
+<text x="646" y="363" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f"></text>
+<text x="646" y="386" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Telegram linking / worker</text>
+<text x="646" y="409" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Inbox → engine → action → outbox</text>
+<text x="646" y="432" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Leader lock theo bot</text>
+<text x="646" y="455" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f"></text>
+<text x="646" y="478" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Chỉ BE có DB credential</text>
+<rect x="1240" y="145" width="420" height="310" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="1256" y="173" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">PostgreSQL / Supabase</text>
+<text x="1256" y="202" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">19 bảng ứng dụng, bật RLS</text>
+<text x="1256" y="225" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">8 bảng lõi (gồm users)</text>
+<text x="1256" y="248" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">4 bảng auth/legacy ngoài users</text>
+<text x="1256" y="271" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">7 bảng Telegram</text>
+<text x="1256" y="294" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f"></text>
+<text x="1256" y="317" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">FK / CHECK / unique / index</text>
+<text x="1256" y="340" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Không dùng Supabase Auth SDK</text>
+<text x="1256" y="363" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Không có DB riêng cho AI</text>
+<rect x="1240" y="580" width="420" height="220" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="1256" y="608" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">MoneyMate-ai</text>
+<text x="1256" y="637" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Node HTTP /interpret + /health</text>
+<text x="1256" y="660" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">NLP luật tiếng Việt/Anh cục bộ</text>
+<text x="1256" y="683" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Không DB / bot token / quyền CRUD</text>
+<text x="1256" y="706" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Không LLM/tool-agent hiện tại</text>
+<text x="1256" y="729" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Bearer token tùy cách triển khai</text>
+<rect x="60" y="990" width="1600" height="135" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="76" y="1018" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">Ranh giới dữ liệu và đồng bộ</text>
+<text x="76" y="1047" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Frontend không truy cập PostgreSQL trực tiếp; Telegram/NLP không được tự chọn userId hoặc tự ghi DB.</text>
+<text x="76" y="1070" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Thay đổi từ Telegram chỉ hiện ở app khi app gọi refresh/read lại; chưa có WebSocket/push sync hoặc offline database.</text>
+</svg>

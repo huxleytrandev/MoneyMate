@@ -94,3 +94,7 @@ TypeScript và các kiểm thử unit/API được chạy. Full ESLint FE vẫn 
 ## Telegram và MoneyMate-ai
 
 Tích hợp Telegram nằm trong backend, dùng lại dịch vụ tài chính và quyền xác thực hiện có. Hồ sơ frontend quản lý liên kết; MoneyMate-ai là package NLP độc lập. Xem [hướng dẫn Telegram](../docs/telegram.md) về thiết lập, bảo mật, lệnh, giới hạn và kiểm thử.
+
+## Google / Telegram Login
+
+Đã có luồng social login qua Better Auth, cần cấu hình credentials riêng. Xem [hướng dẫn cấu hình và kiểm thử](../docs/social-auth.md). Email/password được validate realtime trên frontend và vẫn validate lại tại backend.

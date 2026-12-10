@@ -52,3 +52,8 @@ Better Auth rate limiting hiện dùng bộ nhớ của một process. Khi chạ
 - [Helmet](https://helmetjs.github.io/)
 
 Các endpoint xác nhận mật khẩu/xóa tài khoản của ứng dụng dùng express-rate-limit (10 yêu cầu/phút/IP). Bộ giới hạn của Better Auth áp dụng cho auth handler. Cả hai đang dùng memory store; nhiều instance cần shared storage.
+
+
+## Google / Telegram và validate realtime
+
+Google OAuth và Telegram OIDC được bật khi có đủ credentials. Frontend validate ngay khi nhập và chặn request auth sai; backend vẫn kiểm tra. Không gộp tài khoản tự động theo email; có liên kết chủ động trong Hồ sơ và thiết lập mật khẩu đầu tiên cho social user với phiên mới. Xem [hướng dẫn đầy đủ](social-auth.md).

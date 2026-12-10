@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1055" viewBox="0 0 1320 1055" role="img"><title>Đọc dữ liệu / planned–actual / báo cáo</title><rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#52786c"/></marker></defs>
+<text x="35" y="40" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18332f">Đọc dữ liệu / planned–actual / báo cáo</text>
+<text x="35" y="74" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">02/11/2026 · Hành vi hiện có trong mã nguồn, không phải roadmap</text>
+<rect x="200" y="110" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="138" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">1. Frontend yêu cầu theo tháng hoặc khoảng ngày</text>
+<text x="216" y="167" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">GET /api/state?month=... / transactions / statistics</text>
+<polyline points="660,222 660,253" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="255" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="283" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">2. Middleware auth → financeReadService / statisticsService</text>
+<text x="216" y="312" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Validate window, timezone, filters và pagination/cursor</text>
+<polyline points="660,367 660,398" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="400" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="428" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">3. Repositories truy vấn PostgreSQL</text>
+<text x="216" y="457" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Owner + deleted_at; aggregate trước trả về; không tải toàn bộ lịch sử cho báo cáo</text>
+<polyline points="660,512 660,543" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="545" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="573" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">4. Tập tổng hợp</text>
+<text x="216" y="602" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Opening + daily wealth deltas + daily actual + monthly totals + category totals/planned</text>
+<polyline points="660,657 660,688" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="690" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="718" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">5. Service dựng dữ liệu biểu đồ</text>
+<text x="216" y="747" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Tuần / tháng / quý / năm; remaining, growth; bigint → chuỗi JSON</text>
+<polyline points="660,802 660,833" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="835" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="863" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">6. Frontend helpers / chart components</text>
+<text x="216" y="892" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Render dữ liệu thật; không lấy tổng một trang giao dịch làm tổng cả tháng</text>
+<text x="35" y="1000" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Không có bảng Actual/Balance/Report riêng; không dùng Redis/materialized view trong code hiện tại.</text>
+<text x="35" y="1025" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">GET /state thiếu month còn nhánh compatibility tải snapshot lịch sử; không phải read path tối ưu.</text>
+</svg>

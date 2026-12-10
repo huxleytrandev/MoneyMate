@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1055" viewBox="0 0 1320 1055" role="img"><title>Xóa tài khoản và dữ liệu liên quan</title><rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#52786c"/></marker></defs>
+<text x="35" y="40" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18332f">Xóa tài khoản và dữ liệu liên quan</text>
+<text x="35" y="74" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">02/11/2026 · Hành vi hiện có trong mã nguồn, không phải roadmap</text>
+<rect x="200" y="110" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="138" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">1. App yêu cầu DELETE /api/users/me</text>
+<text x="216" y="167" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Phiên Better Auth + nhập lại mật khẩu; không xóa tài khoản trực tiếp qua chat</text>
+<polyline points="660,222 660,253" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="255" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="283" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">2. withUserWrite → khóa credential → verifyPassword</text>
+<text x="216" y="312" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Mật khẩu sai: không thực hiện xóa dữ liệu</text>
+<polyline points="660,367 660,398" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="400" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="428" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">3. Xóa bản sao Telegram theo user</text>
+<text x="216" y="457" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Inbox/outbox có user_id; legacy xác định bằng liên kết; giữ dữ liệu khác chủ/bot</text>
+<polyline points="660,512 660,543" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="545" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="573" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">4. Xóa tài chính theo thứ tự FK</text>
+<text x="216" y="602" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">allocations → transactions/plans/transfers/adjustments → categories/assets</text>
+<polyline points="660,657 660,688" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="690" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="718" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">5. Xóa users; FK CASCADE dọn auth và Telegram</text>
+<text x="216" y="747" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Auth sessions/accounts, legacy sessions, links/requests, conversations/actions, queue có owner</text>
+<polyline points="660,802 660,833" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="835" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="863" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">6. Commit rồi signOut</text>
+<text x="216" y="892" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Lỗi trong transaction rollback; chat trên Telegram không bị xóa; frontend về đăng nhập</text>
+<text x="35" y="1000" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Không xóa bot_state dùng chung. Queue chưa xác định chủ và verification không có FK cần hiểu theo retention.</text>
+<text x="35" y="1025" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">SignOut nằm sau transaction; không mô tả lệnh HTTP signOut như một phần atomic của DB transaction.</text>
+</svg>

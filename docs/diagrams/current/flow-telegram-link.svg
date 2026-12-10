@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1030" viewBox="0 0 1320 1030" role="img"><title>Telegram — liên kết danh tính</title><rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#52786c"/></marker></defs>
+<text x="35" y="40" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18332f">Telegram — liên kết danh tính</text>
+<text x="35" y="74" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">02/11/2026 · Hành vi hiện có trong mã nguồn, không phải roadmap</text>
+<rect x="200" y="110" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="138" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">1. App đã đăng nhập Better Auth</text>
+<text x="216" y="167" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Hồ sơ → POST /api/telegram/link-requests</text>
+<polyline points="660,222 660,253" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="255" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="283" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">2. Backend tạo yêu cầu một lần</text>
+<text x="216" y="312" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Token ngẫu nhiên; lưu SHA-256 + expires_at 10 phút; trả deep link cho app</text>
+<polyline points="660,367 660,398" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="400" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="428" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">3. Người dùng mở bot và Start</text>
+<text x="216" y="457" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Private chat + numeric actor/chat ID + bot ID; inbox thay token hợp lệ bằng digest</text>
+<polyline points="660,512 660,543" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="545" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="573" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">4. Claim ứng viên</text>
+<text x="216" y="602" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Cập nhật telegram_link_requests; chưa cấp quyền xem/ghi dữ liệu</text>
+<polyline points="660,657 660,688" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="690" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="718" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">5. App đọc status và người dùng xác nhận</text>
+<text x="216" y="747" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">POST /api/telegram/confirm: requestId + telegramUserId; kiểm tra chủ sở hữu, hạn</text>
+<polyline points="660,802 660,833" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="835" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="863" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">6. Tạo telegram_links trong transaction</text>
+<text x="216" y="892" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Một liên kết hiện hành/user; hủy request; quyền không dựa vào username</text>
+<text x="35" y="1000" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Không nhập mật khẩu MoneyMate vào Telegram. Có thể revoke từ app hoặc /unlink + xác nhận.</text>
+</svg>

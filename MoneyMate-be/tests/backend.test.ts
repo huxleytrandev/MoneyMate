@@ -262,6 +262,12 @@ test('sensitive user routes share a rate limit while profile reads remain availa
   app.use(
     '/users',
     createUserRoutes({
+      security: (_request, response) => {
+        response.json({ hasPassword: true, canSetPassword: false });
+      },
+      setInitialPassword: (_request, response) => {
+        response.status(409).json({ error: 'Already has password' });
+      },
       profile: (_request, response) => {
         response.json({ ok: true });
       },

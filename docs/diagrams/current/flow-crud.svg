@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1055" viewBox="0 0 1320 1055" role="img"><title>Thêm / sửa / xóa dữ liệu tài chính</title><rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#52786c"/></marker></defs>
+<text x="35" y="40" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18332f">Thêm / sửa / xóa dữ liệu tài chính</text>
+<text x="35" y="74" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">02/11/2026 · Hành vi hiện có trong mã nguồn, không phải roadmap</text>
+<rect x="200" y="110" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="138" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">1. Screen / form / modal</text>
+<text x="216" y="167" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">MoneyField → VND nguyên; schemas frontend; helper tạo payload</text>
+<polyline points="660,222 660,253" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="255" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="283" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">2. Hook → FinanceProvider → finance-actions.service</text>
+<text x="216" y="312" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">API request + session; khóa UI khi đang gửi; chưa cập nhật số dư trước thành công</text>
+<polyline points="660,367 660,398" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="400" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="428" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">3. Route → middleware → controller → financeService</text>
+<text x="216" y="457" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Zod; userId từ auth; sửa/xóa bắt buộc version</text>
+<polyline points="660,512 660,543" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="545" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="573" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">4. Transaction + khóa theo user</text>
+<text x="216" y="602" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Kiểm tra ownership, category.kind, asset opening date, archived/deleted, allocations</text>
+<polyline points="660,657 660,688" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="690" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="718" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">5. Repository → PostgreSQL</text>
+<text x="216" y="747" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Ghi record / allocations; touch version tài sản liên quan; tất cả commit hoặc rollback</text>
+<polyline points="660,802 660,833" fill="none" stroke="#52786c" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="200" y="835" width="920" height="112" rx="9" fill="#f3f8f6" stroke="#bed2ca"/>
+<text x="216" y="863" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#18332f">6. HTTP response → frontend refresh</text>
+<text x="216" y="892" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Reload tháng liên quan / revision; số dư và actual dùng tổng hợp từ server</text>
+<text x="35" y="1000" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">409: phiên bản cũ hoặc tài sản/danh mục đã dùng; 401: phiên không hợp lệ; lỗi khác rollback.</text>
+<text x="35" y="1025" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Soft delete khác archive: một bên loại khỏi tính toán, một bên giữ lịch sử và chặn lựa chọn mới.</text>
+</svg>

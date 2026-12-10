@@ -1,0 +1,59 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#ffffff","primaryColor":"#eef7f4","primaryTextColor":"#18332f","lineColor":"#54756b"}}}%%
+erDiagram
+  users {
+    uuid id PK "NN"
+    varchar email "NN"
+    varchar display_name "NN"
+    boolean email_verified "NN"
+    text image "NULL"
+    text gender "NULL"
+    date date_of_birth "NULL"
+    text avatar_data "NULL"
+    text password_hash "NULL"
+    text timezone "NN"
+    timestamptz created_at "NN"
+    timestamptz updated_at "NN"
+  }
+  auth_accounts {
+    uuid id PK "NN"
+    uuid user_id FK "NN"
+    text account_id "NN"
+    text provider_id "NN"
+    text password "NULL"
+    text access_token "NULL"
+    text refresh_token "NULL"
+    text id_token "NULL"
+    timestamptz access_token_expires_at "NULL"
+    timestamptz refresh_token_expires_at "NULL"
+    text scope "NULL"
+    timestamptz created_at "NN"
+    timestamptz updated_at "NN"
+  }
+  users ||--o{ auth_accounts : "user_id"
+  auth_sessions {
+    uuid id PK "NN"
+    uuid user_id FK "NN"
+    text token "NN"
+    timestamptz expires_at "NN"
+    text ip_address "NULL"
+    text user_agent "NULL"
+    timestamptz created_at "NN"
+    timestamptz updated_at "NN"
+  }
+  users ||--o{ auth_sessions : "user_id"
+  auth_verifications {
+    uuid id PK "NN"
+    text identifier "NN"
+    text value "NN"
+    timestamptz expires_at "NN"
+    timestamptz created_at "NN"
+    timestamptz updated_at "NN"
+  }
+  sessions {
+    uuid id PK "NN"
+    uuid user_id FK "NN"
+    text token_hash "NN"
+    timestamptz expires_at "NN"
+    timestamptz created_at "NN"
+  }
+  users ||--o{ sessions : "user_id"

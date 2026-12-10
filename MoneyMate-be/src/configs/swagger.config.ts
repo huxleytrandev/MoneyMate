@@ -1,4 +1,5 @@
 import { telegramConfirmLinkSchema } from '../schemas/telegram.schema.ts';
+import { setInitialPasswordSchema } from '../schemas/user.schema.ts';
 import { profileSchema } from '../schemas/profile.schema.ts';
 import swaggerUi from 'swagger-ui-express';
 import { z } from 'zod';
@@ -15,6 +16,39 @@ function authPost(summary: string, schema: z.ZodType) {
   return { post: { summary, requestBody: body(schema), responses: { 200: response } } };
 }
 const paths: Record<string, unknown> = {
+  '/api/auth-options': {
+    get: {
+      summary: 'Các phương thức social login đã cấu hình (không secret)',
+      responses: { 200: { description: 'google/telegram booleans' } },
+    },
+  },
+  '/api/auth/sign-in/social': authPost(
+    'Better Auth: bắt đầu Google/Telegram sign-in/signup',
+    z.object({
+      provider: z.enum(['google', 'telegram']),
+      callbackURL: z.string(),
+      errorCallbackURL: z.string().optional(),
+    }),
+  ),
+  '/api/users/me/security': {
+    get: {
+      summary: 'Trạng thái credential và phiên mới của chính user',
+      security,
+      responses: { 200: { description: 'hasPassword/canSetPassword' } },
+    },
+  },
+  '/api/users/me/password': {
+    post: {
+      summary: 'Thiết lập mật khẩu lần đầu bằng phiên mới dưới 5 phút',
+      security,
+      requestBody: body(setInitialPasswordSchema),
+      responses: {
+        200: { description: 'Đã thiết lập' },
+        403: { description: 'Cần đăng nhập lại' },
+        409: { description: 'Đã có mật khẩu' },
+      },
+    },
+  },
   '/api/telegram/status': {
     get: {
       summary: 'Trạng thái và ứng viên liên kết Telegram của phiên hiện tại',

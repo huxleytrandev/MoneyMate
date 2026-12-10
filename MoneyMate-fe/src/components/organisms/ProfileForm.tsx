@@ -1,3 +1,4 @@
+import { accountChangesSchema } from '@/schemas/auth.schema';
 import { ConfirmActionButton } from '@/components/molecules/ConfirmActionButton';
 import { useDirtyFields } from '@/hooks/useDirtyFields';
 import { Button } from '@/components/atoms/Button';
@@ -18,7 +19,21 @@ export function ProfileForm({ onClose }: { onClose: () => void }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const dirty = useDirtyFields({ email, currentPassword, newPassword });
+  const changeInput = {
+    displayName: name,
+    ...(email !== session?.email ? { email } : {}),
+    ...(newPassword ? { newPassword } : {}),
+    ...(currentPassword ? { currentPassword } : {}),
+  };
+  const validation = accountChangesSchema.safeParse(changeInput);
+  const fieldErrors: Record<string, string> = validation.success
+    ? {}
+    : Object.fromEntries(
+        validation.error.issues.map((issue) => [String(issue.path[0]), issue.message]),
+      );
+  const changed = email !== session?.email || !!newPassword;
   async function save() {
+    if (busy || !validation.success || !changed) return;
     setBusy(true);
     try {
       const body = {
@@ -46,21 +61,36 @@ export function ProfileForm({ onClose }: { onClose: () => void }) {
         label="Email"
         value={email}
         onChangeText={setEmail}
+        error={fieldErrors.email}
+        editable={!busy}
         autoCapitalize="none"
         keyboardType="email-address"
       />
-      <PasswordField label="Mật khẩu hiện tại" value={currentPassword} onChangeText={setCurrent} />
+      <PasswordField
+        label="Mật khẩu hiện tại"
+        value={currentPassword}
+        onChangeText={setCurrent}
+        error={fieldErrors.currentPassword}
+        editable={!busy}
+      />
       <PasswordField
         label="Mật khẩu mới (nếu muốn đổi)"
         value={newPassword}
         onChangeText={setNew}
+        error={fieldErrors.newPassword}
+        editable={!busy}
       />
       <Text style={ui.body}>
         Cần mật khẩu hiện tại để đổi email, mật khẩu hoặc xóa tài khoản. Đổi mật khẩu sẽ kết thúc
         các phiên đăng nhập.
       </Text>
       {!!error && <Text style={ui.error}>{error}</Text>}
-      <Button title="Lưu thông tin tài khoản" onPress={() => void save()} loading={busy} />
+      <Button
+        title="Lưu thông tin tài khoản"
+        onPress={() => void save()}
+        loading={busy}
+        disabled={!changed || !validation.success}
+      />
       <ConfirmActionButton
         label="Xóa tài khoản và toàn bộ dữ liệu"
         title="Xóa vĩnh viễn tài khoản?"

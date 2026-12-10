@@ -1,0 +1,85 @@
+%%{init: {"theme":"base","themeVariables":{"background":"#ffffff","primaryColor":"#eef7f4","primaryTextColor":"#18332f","lineColor":"#54756b"}}}%%
+erDiagram
+  users {
+    uuid id PK "NN"
+    varchar email "NN"
+    varchar display_name "NN"
+    boolean email_verified "NN"
+    text image "NULL"
+    text gender "NULL"
+    date date_of_birth "NULL"
+    text avatar_data "NULL"
+    text password_hash "NULL"
+    text timezone "NN"
+    timestamptz created_at "NN"
+    timestamptz updated_at "NN"
+  }
+  telegram_links {
+    text bot_id "NN"
+    uuid id PK "NN"
+    uuid user_id FK "NN"
+    text telegram_user_id "NN"
+    text chat_id "NN"
+    text username "NULL"
+    text display_name "NN"
+    timestamptz created_at "NN"
+  }
+  users ||--o| telegram_links : "user_id"
+  telegram_link_requests {
+    text bot_id "NN"
+    uuid id PK "NN"
+    uuid user_id FK "NN"
+    text token_hash "NN"
+    timestamptz expires_at "NN"
+    timestamptz created_at "NN"
+    text telegram_user_id "NULL"
+    text chat_id "NULL"
+    text username "NULL"
+    text display_name "NULL"
+  }
+  users ||--o| telegram_link_requests : "user_id"
+  telegram_conversations {
+    uuid link_id PK,FK "NN"
+    jsonb intent "NN"
+    text awaiting "NN"
+    timestamptz expires_at "NN"
+  }
+  telegram_links ||--o| telegram_conversations : "link_id"
+  telegram_actions {
+    uuid id PK "NN"
+    uuid link_id FK "NN"
+    text source_key "NN"
+    jsonb operation "NN"
+    text status "NN"
+    text result_text "NULL"
+    timestamptz expires_at "NN"
+    timestamptz created_at "NN"
+  }
+  telegram_links ||--o{ telegram_actions : "link_id"
+  telegram_inbox {
+    uuid user_id FK "NULL"
+    text bot_id PK "NN"
+    bigint update_id PK "NN"
+    jsonb payload "NN"
+    text status "NN"
+    integer attempts "NN"
+    timestamptz available_at "NN"
+    timestamptz created_at "NN"
+  }
+  users |o--o{ telegram_inbox : "user_id"
+  telegram_outbox {
+    uuid user_id FK "NULL"
+    uuid id PK "NN"
+    text bot_id "NN"
+    text source_key "NN"
+    jsonb outgoing "NN"
+    text status "NN"
+    integer attempts "NN"
+    timestamptz available_at "NN"
+    timestamptz created_at "NN"
+  }
+  users |o--o{ telegram_outbox : "user_id"
+  telegram_bot_state {
+    text bot_id PK "NN"
+    bigint next_offset "NN"
+  }

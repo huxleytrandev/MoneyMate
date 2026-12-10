@@ -1,5 +1,7 @@
 # MoneyMate architecture
 
+> Bản tổng hợp hiện trạng 02/11/2026: [system-design.md](system-design.md), [database-reference.md](database-reference.md) và [gallery ERD/data flow](diagrams/index.html). Phần dưới giữ ghi chú phát triển; tài liệu tổng hợp là điểm bắt đầu review.
+
 ## Luồng backend
 
 HTTP → routes → middlewares → controllers → services → repositories → Drizzle models → PostgreSQL.
@@ -12,7 +14,7 @@ src/app.ts lắp dependencies, kết nối database rồi mới mở cổng. con
 
 ## Phiên và quyền
 
-Mật khẩu scrypt. Token phiên ngẫu nhiên, database lưu hash, hết hạn 7 ngày. Native lưu token trong SecureStore; web dùng cookie HttpOnly. Middleware đọc phiên và xác định userId; client không được quyết định chủ sở hữu.
+Better Auth quản lý credential và session qua Drizzle adapter. Web dùng cookie HttpOnly; native dùng Expo plugin/SecureStore. auth_sessions là phiên hiện hành; sessions và users.password_hash là legacy. Backend xác định userId từ phiên, không nhận chủ sở hữu do client tự chọn.
 
 Service không cho tham chiếu tài sản hoặc danh mục người khác. FK ghép bảo vệ thêm quan hệ chủ sở hữu. RLS không cấp mobile quyền gọi Supabase trực tiếp.
 
@@ -32,7 +34,7 @@ Báo cáo được tính lại từ các bản ghi chưa xóa; đây không ph�
 
 app → routes → screens → Atomic Design components. App/layout và từng file route giữ nhẹ.
 
-AuthProvider quản lý phiên thật. FinanceProvider nằm trên 5 tab để chia sẻ snapshot, phản hồi lỗi và ghi qua API; không dùng dữ liệu mẫu. Sau mutation thành công tải lại snapshot; khi chưa xác nhận lưu thành công không cập nhật số dư.
+AuthProvider quản lý phiên thật. FinanceProvider bao main Stack và các tab để chia sẻ cache theo tháng, phản hồi lỗi và ghi qua API; không dùng dữ liệu mẫu. Sau mutation thành công refresh dữ liệu tháng liên quan; khi chưa xác nhận lưu thành công không cập nhật số dư.
 
 Các màn hình: Welcome, auth, Tổng quan, Giao dịch, Tài sản, Ngân sách và Trợ lý. Thành phần organisms có các form quản lý tài sản, category, kế hoạch, giao dịch, chuyển tiền, hồ sơ và thống kê.
 
@@ -42,13 +44,13 @@ Tài khoản mới có danh mục mặc định nhưng không có tài sản ho�
 
 Unit/HTTP tests cho validation, tiền, password/session và HTTP. Integration test riêng tạo tài khoản disposable trên PostgreSQL thật và dọn lại. Frontend có kiểm thử mapping API, múi giờ, phân bổ, chuyển tiền và planned/actual; export Android/web để kiểm tra cấu trúc Expo.
 
-Chưa có offline/sync, OAuth, SMTP hoặc nhắc nhở đẩy. Chưa kiểm thử giao diện trên điện thoại vật lý trong môi trường này. Snapshot và báo cáo cần tối ưu SQL khi lịch sử lớn; rate limit cần shared storage khi chạy nhiều server.
+Chưa có offline/sync, SMTP hoặc nhắc nhở đẩy. Google OAuth và Telegram OIDC đã có mã tích hợp tùy chọn, cần credentials để bật; xem social-auth.md. Chưa kiểm thử giao diện trên điện thoại vật lý trong môi trường này. Đọc dữ liệu và báo cáo hiện dùng SQL pagination/aggregate; nhánh snapshot toàn lịch sử chỉ còn để tương thích. Cần theo dõi query plan/benchmark khi dữ liệu tăng; rate limit cần shared storage khi chạy nhiều server.
 
 Xem README từng package và docs/api.md.
 
 ## Phân chia controller
 
-Controller tách theo auth, user, asset, category, plan, transaction, transfer, adjustment và statistics. finance.controller.ts chỉ xử lý snapshot /api/state. routes/resource.route.ts chỉ tái sử dụng mẫu URL CRUD, không chọn nghiệp vụ thay cho controller. Các controller dùng cùng service để giữ nguyên transaction, kiểm tra sở hữu và version.
+Controller tách theo auth, user, asset, category, plan, transaction, transfer, adjustment và statistics. finance.controller.ts xử lý /api/state theo cửa sổ tháng và nhánh snapshot compatibility. routes/resource.route.ts chỉ tái sử dụng mẫu URL CRUD, không chọn nghiệp vụ thay cho controller. Các controller dùng cùng service để giữ nguyên transaction, kiểm tra sở hữu và version.
 
 ### Small functions and explicit operations
 
@@ -67,7 +69,6 @@ FinanceProvider bao ngoài Stack trong (main). Stack chứa (tabs) với năm m�
 Button/ConfirmDialog dùng React Native Paper, SheetTemplate dùng @expo/ui, MoneyInput dùng react-native-currency-input; theme giữ bảng màu chung. MoneyField chỉ định dạng hiển thị, không thay đổi đơn vị hoặc hợp đồng tiền nguyên VNĐ. Icon/màu danh mục được truyền đầy đủ qua types, schema và payload.
 
 Bộ lọc categoryId thực hiện tại transaction-read.repository cùng bộ lọc chủ sở hữu/tháng/xóa mềm, dùng chung cho trang và tổng hợp. Trang chi tiết không lọc từ snapshot 50 giao dịch đầu. Không cần migration mới vì category.icon/color và index theo user/category/date đã có.
-
 
 ## Telegram và MoneyMate-ai
 

@@ -1,3 +1,4 @@
+import { visibleAccountEmail } from './social-auth.ts';
 import { ApiError } from './api-error.ts';
 import type { UserSession } from '../types/auth.types';
 interface BetterAuthError {
@@ -22,7 +23,7 @@ export function mapAuthUser(user: {
 }): UserSession {
   return {
     id: user.id,
-    email: user.email,
+    email: visibleAccountEmail(user.email),
     displayName: user.name,
     timezone: user.timezone ?? 'Asia/Ho_Chi_Minh',
     createdAt: new Date(user.createdAt).toISOString(),

@@ -8,11 +8,15 @@ export function PasswordField({
   value,
   onChangeText,
   error,
+  onBlur,
+  editable,
 }: {
   label: string;
   value: string;
   onChangeText: (value: string) => void;
   error?: string;
+  onBlur?: () => void;
+  editable?: boolean;
 }) {
   const [visible, setVisible] = useState(false);
   return (
@@ -26,11 +30,14 @@ export function PasswordField({
         autoCapitalize="none"
         autoCorrect={false}
         error={error}
+        onBlur={onBlur}
+        editable={editable}
         style={{ paddingRight: 54 }}
       />
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={visible ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+        disabled={editable === false}
         onPress={() => setVisible((value) => !value)}
         style={styles.eye}
       >

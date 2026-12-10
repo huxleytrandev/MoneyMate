@@ -21,10 +21,10 @@ export function AuthProvider({ children }: PropsWithChildren) {
     setFinanceTimezone(undefined);
     setSession(null);
   }, []);
-  function acceptUser(user: UserSession) {
+  const acceptUser = useCallback((user: UserSession) => {
     setFinanceTimezone(user.timezone);
     setSession(user);
-  }
+  }, []);
   useEffect(() => {
     let active = true;
     onUnauthorized(clearLocalState);
@@ -47,7 +47,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
       active = false;
       onUnauthorized(undefined);
     };
-  }, [clearLocalState]);
+  }, [clearLocalState, acceptUser]);
   async function restore() {
     setLoading(true);
     setError('');
@@ -60,9 +60,12 @@ export function AuthProvider({ children }: PropsWithChildren) {
       setLoading(false);
     }
   }
-  async function establish(result: AuthResult) {
-    acceptUser(result.user);
-  }
+  const establish = useCallback(
+    async (result: AuthResult) => {
+      acceptUser(result.user);
+    },
+    [acceptUser],
+  );
   async function logout() {
     await logoutRequest();
     clearLocalState();

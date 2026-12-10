@@ -1,3 +1,254 @@
-<!doctype html><html lang="vi"><meta charset="utf-8"><title>MoneyMate · Database & system flow</title><style>
-body{margin:0;background:#fff;color:#18332f;font:16px Arial,sans-serif}header{padding:28px 36px;border-bottom:1px solid #cad9d2}h1{margin:0 0 12px}p{line-height:1.6;max-width:1100px}nav a{display:inline-block;margin:8px 18px 8px 0;color:#15776b}section{padding:24px 30px;border-bottom:1px solid #cad9d2}img{display:block;width:100%;height:auto}a{color:#15776b}@media print{header,section{break-after:page}section{padding:0}}
-</style><header><h1>MoneyMate · ERD và System flow</h1><p>Theo mã nguồn ngày 28/10/2026. Có 12 bảng ứng dụng. ERD tách tài chính và xác thực để đọc rõ từng thuộc tính; bảng users xuất hiện ở cả hai hình. Đây là tài liệu theo models, không phải xác minh catalog database trực tiếp.</p><nav><a href="#01-erd-finance">ERD tài chính</a><a href="#02-erd-auth">ERD xác thực</a><a href="#03-system-flow">System flow</a></nav></header><section id="01-erd-finance"><h2>ERD tài chính</h2><p><a href="01-erd-finance.svg">Mở SVG để phóng to</a> · <a href="01-erd-finance.png" download>Tải PNG</a></p><img src="01-erd-finance.svg" alt="ERD tài chính"></section><section id="02-erd-auth"><h2>ERD xác thực</h2><p><a href="02-erd-auth.svg">Mở SVG để phóng to</a> · <a href="02-erd-auth.png" download>Tải PNG</a></p><img src="02-erd-auth.svg" alt="ERD xác thực"></section><section id="03-system-flow"><h2>System flow</h2><p><a href="03-system-flow.svg">Mở SVG để phóng to</a> · <a href="03-system-flow.png" download>Tải PNG</a></p><img src="03-system-flow.svg" alt="System flow"></section>
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>MoneyMate — hệ thống và dữ liệu</title
+  ><style>
+    body {
+      font:
+        16px Arial,
+        sans-serif;
+      margin: 0;
+      background: #fff;
+      color: #18332f;
+    }
+    header,
+    section {
+      padding: 28px 4vw;
+    }
+    header {
+      border-bottom: 1px solid #d7e4dd;
+    }
+    a {
+      color: #126e61;
+    }
+    nav {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .figure {
+      overflow: auto;
+      border: 1px solid #d7e4dd;
+      border-radius: 10px;
+      background: #fff;
+    }
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    p {
+      line-height: 1.6;
+    }
+    .hint {
+      color: #536b61;
+    }
+  </style>
+  <header>
+    <h1>MoneyMate · ERD & Data Flow</h1>
+    <p>
+      02/11/2026 · 19 bảng · Nền trắng · Đối chiếu models + snapshot
+      0010_snapshot.json
+    </p>
+    <p>
+      SVG phóng to không vỡ hình; nhấp “Mở SVG” để xem từng sơ đồ. Không truy
+      vấn dữ liệu Supabase thật. Tham khảo system-design.md và
+      database-reference.md trong docs.
+    </p>
+    <nav>
+      <a href="#system-context">Toàn cảnh hệ thống</a
+      ><a href="#dfd-level-1">DFD cấp 1 — dữ liệu vào/ra</a
+      ><a href="#erd-overview">ERD — quan hệ tổng thể</a
+      ><a href="#erd-finance">ERD — tài chính và user</a
+      ><a href="#erd-auth">ERD — Better Auth và legacy</a
+      ><a href="#erd-telegram">ERD — Telegram và queue</a
+      ><a href="#flow-auth">Đăng ký / đăng nhập / phiên</a
+      ><a href="#flow-crud">Thêm / sửa / xóa dữ liệu tài chính</a
+      ><a href="#flow-statistics">Đọc dữ liệu / planned–actual / báo cáo</a
+      ><a href="#flow-telegram-link">Telegram — liên kết danh tính</a
+      ><a href="#flow-telegram-execute"
+        >Telegram — tiếp nhận, NLP, xác nhận và thực thi</a
+      ><a href="#flow-delete-account">Xóa tài khoản và dữ liệu liên quan</a>
+    </nav>
+  </header>
+  <section id="system-context">
+    <h2>Toàn cảnh hệ thống</h2>
+    <p>
+      <a href="current/system-context.svg" target="_blank">Mở SVG</a> ·
+      <a href="current/system-context.png" target="_blank">PNG</a>
+    </p>
+    <div class="figure">
+      <img
+        src="current/system-context.svg"
+        alt="Toàn cảnh hệ thống"
+        loading="lazy"
+      />
+    </div>
+  </section>
+  <section id="dfd-level-1">
+    <h2>DFD cấp 1 — dữ liệu vào/ra</h2>
+    <p>
+      <a href="current/dfd-level-1.svg" target="_blank">Mở SVG</a> ·
+      <a href="current/dfd-level-1.png" target="_blank">PNG</a>
+    </p>
+    <div class="figure">
+      <img
+        src="current/dfd-level-1.svg"
+        alt="DFD cấp 1 — dữ liệu vào/ra"
+        loading="lazy"
+      />
+    </div>
+  </section>
+  <section id="erd-overview">
+    <h2>ERD — quan hệ tổng thể</h2>
+    <p>
+      <a href="current/erd-overview.svg" target="_blank">Mở SVG</a> ·
+      <a href="current/erd-overview.png" target="_blank">PNG</a> ·
+      <a href="current/erd-all.mmd">Nguồn Mermaid</a>
+    </p>
+    <div class="figure">
+      <img
+        src="current/erd-overview.svg"
+        alt="ERD — quan hệ tổng thể"
+        loading="lazy"
+      />
+    </div>
+  </section>
+  <section id="erd-finance">
+    <h2>ERD — tài chính và user</h2>
+    <p>
+      <a href="current/erd-finance.svg" target="_blank">Mở SVG</a> ·
+      <a href="current/erd-finance.png" target="_blank">PNG</a> ·
+      <a href="current/erd-finance.mmd">Nguồn Mermaid</a>
+    </p>
+    <div class="figure">
+      <img
+        src="current/erd-finance.svg"
+        alt="ERD — tài chính và user"
+        loading="lazy"
+      />
+    </div>
+  </section>
+  <section id="erd-auth">
+    <h2>ERD — Better Auth và legacy</h2>
+    <p>
+      <a href="current/erd-auth.svg" target="_blank">Mở SVG</a> ·
+      <a href="current/erd-auth.png" target="_blank">PNG</a> ·
+      <a href="current/erd-auth.mmd">Nguồn Mermaid</a>
+    </p>
+    <div class="figure">
+      <img
+        src="current/erd-auth.svg"
+        alt="ERD — Better Auth và legacy"
+        loading="lazy"
+      />
+    </div>
+  </section>
+  <section id="erd-telegram">
+    <h2>ERD — Telegram và queue</h2>
+    <p>
+      <a href="current/erd-telegram.svg" target="_blank">Mở SVG</a> ·
+      <a href="current/erd-telegram.png" target="_blank">PNG</a> ·
+      <a href="current/erd-telegram.mmd">Nguồn Mermaid</a>
+    </p>
+    <div class="figure">
+      <img
+        src="current/erd-telegram.svg"
+        alt="ERD — Telegram và queue"
+        loading="lazy"
+      />
+    </div>
+  </section>
+  <section id="flow-auth">
+    <h2>Đăng ký / đăng nhập / phiên</h2>
+    <p>
+      <a href="current/flow-auth.svg" target="_blank">Mở SVG</a> ·
+      <a href="current/flow-auth.png" target="_blank">PNG</a>
+    </p>
+    <div class="figure">
+      <img
+        src="current/flow-auth.svg"
+        alt="Đăng ký / đăng nhập / phiên"
+        loading="lazy"
+      />
+    </div>
+  </section>
+  <section id="flow-crud">
+    <h2>Thêm / sửa / xóa dữ liệu tài chính</h2>
+    <p>
+      <a href="current/flow-crud.svg" target="_blank">Mở SVG</a> ·
+      <a href="current/flow-crud.png" target="_blank">PNG</a>
+    </p>
+    <div class="figure">
+      <img
+        src="current/flow-crud.svg"
+        alt="Thêm / sửa / xóa dữ liệu tài chính"
+        loading="lazy"
+      />
+    </div>
+  </section>
+  <section id="flow-statistics">
+    <h2>Đọc dữ liệu / planned–actual / báo cáo</h2>
+    <p>
+      <a href="current/flow-statistics.svg" target="_blank">Mở SVG</a> ·
+      <a href="current/flow-statistics.png" target="_blank">PNG</a>
+    </p>
+    <div class="figure">
+      <img
+        src="current/flow-statistics.svg"
+        alt="Đọc dữ liệu / planned–actual / báo cáo"
+        loading="lazy"
+      />
+    </div>
+  </section>
+  <section id="flow-telegram-link">
+    <h2>Telegram — liên kết danh tính</h2>
+    <p>
+      <a href="current/flow-telegram-link.svg" target="_blank">Mở SVG</a> ·
+      <a href="current/flow-telegram-link.png" target="_blank">PNG</a>
+    </p>
+    <div class="figure">
+      <img
+        src="current/flow-telegram-link.svg"
+        alt="Telegram — liên kết danh tính"
+        loading="lazy"
+      />
+    </div>
+  </section>
+  <section id="flow-telegram-execute">
+    <h2>Telegram — tiếp nhận, NLP, xác nhận và thực thi</h2>
+    <p>
+      <a href="current/flow-telegram-execute.svg" target="_blank">Mở SVG</a> ·
+      <a href="current/flow-telegram-execute.png" target="_blank">PNG</a>
+    </p>
+    <div class="figure">
+      <img
+        src="current/flow-telegram-execute.svg"
+        alt="Telegram — tiếp nhận, NLP, xác nhận và thực thi"
+        loading="lazy"
+      />
+    </div>
+  </section>
+  <section id="flow-delete-account">
+    <h2>Xóa tài khoản và dữ liệu liên quan</h2>
+    <p>
+      <a href="current/flow-delete-account.svg" target="_blank">Mở SVG</a> ·
+      <a href="current/flow-delete-account.png" target="_blank">PNG</a>
+    </p>
+    <div class="figure">
+      <img
+        src="current/flow-delete-account.svg"
+        alt="Xóa tài khoản và dữ liệu liên quan"
+        loading="lazy"
+      />
+    </div>
+  </section>
+  <section>
+    <p class="hint">
+      Các file 01–03 và build_diagrams.py là bộ cũ 28/10, chưa có Telegram; giữ
+      để tham chiếu. Bộ current/ và tài liệu mới là bản tổng hợp hiện tại.
+    </p>
+  </section>
+</html>

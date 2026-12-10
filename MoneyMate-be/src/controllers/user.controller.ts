@@ -24,5 +24,17 @@ export function userController(service: ReturnType<typeof userService>) {
   const updateProfile: RequestHandler = async (request, response) => {
     response.json(await service.updateProfile(authenticatedUser(response).id, request.body));
   };
-  return { me, remove, verifyPassword, profile, updateProfile };
+  const security: RequestHandler = async (request, response) => {
+    response.json(await service.security(authenticatedUser(response).id, request.headers));
+  };
+  const setInitialPassword: RequestHandler = async (request, response) => {
+    response.json(
+      await service.setInitialPassword({
+        userId: authenticatedUser(response).id,
+        headers: request.headers,
+        body: request.body,
+      }),
+    );
+  };
+  return { me, remove, verifyPassword, profile, updateProfile, security, setInitialPassword };
 }

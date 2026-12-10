@@ -4,12 +4,13 @@
   "version": "0.1.0",
   "dependencies": {
     "@better-auth/expo": "^1.7.13",
-    "@expo/ui": "~58.0.24",
+    "@expo/ui": "~58.1.2",
     "@expo/vector-icons": "^15.1.1",
     "better-auth": "^1.7.13",
-    "expo": "~58.0.21",
+    "expo": "~58.0.22",
     "expo-constants": "~58.0.13",
     "expo-crypto": "~58.0.7",
+    "expo-dev-client": "~58.0.18",
     "expo-device": "~58.0.5",
     "expo-font": "~58.0.10",
     "expo-glass-effect": "~58.0.5",
@@ -54,8 +55,8 @@
   },
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
@@ -63,7 +64,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "eslint . --max-warnings 0 && prettier --check . && tsc --noEmit",
-    "test": "node --test tests/*.test.ts"
+    "test": "node --test tests/*.test.ts",
+    "start:dev": "expo start --dev-client",
+    "start:go": "expo start --go",
+    "build:android:dev": "node scripts/build-android-dev.cjs"
   },
   "private": true
 }

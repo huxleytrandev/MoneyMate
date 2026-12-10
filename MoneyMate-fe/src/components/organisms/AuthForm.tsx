@@ -1,3 +1,6 @@
+import { useSocialAuthOptions } from '@/hooks/useSocialAuthOptions';
+import { useSocialSignIn } from '@/hooks/useSocialSignIn';
+import { SocialProviderButtons } from '@/components/molecules/SocialProviderButtons';
 import { APP_CONFIG } from '@/configs/app.config';
 import { useAuthForm } from '@/hooks/useAuthForm';
 import { colors } from '@/theme/colors';
@@ -8,7 +11,11 @@ import { Button } from '../atoms/Button';
 import { FormField } from '../molecules/FormField';
 import { PasswordField } from '../molecules/PasswordField';
 export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
-  const { values, errors, message, busy, setField, submit } = useAuthForm(mode);
+  const { values, errors, message, busy, setField, touchField, canSubmit, submit } =
+    useAuthForm(mode);
+  const socialOptions = useSocialAuthOptions();
+  const social = useSocialSignIn();
+  const blocked = busy || social.busy;
   const [forgot, setForgot] = useState(false);
   return (
     <View style={{ gap: 21 }}>
@@ -19,6 +26,8 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
           value={values.displayName}
           onChangeText={(value) => setField('displayName', value)}
           error={errors.displayName}
+          onBlur={() => touchField('displayName')}
+          editable={!blocked}
           autoComplete="name"
         />
       )}
@@ -28,6 +37,8 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
         value={values.email}
         onChangeText={(value) => setField('email', value)}
         error={errors.email}
+        onBlur={() => touchField('email')}
+        editable={!blocked}
         autoCapitalize="none"
         autoCorrect={false}
         keyboardType="email-address"
@@ -38,6 +49,8 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
         value={values.password}
         onChangeText={(value) => setField('password', value)}
         error={errors.password}
+        onBlur={() => touchField('password')}
+        editable={!blocked}
       />
       {mode === 'register' && (
         <PasswordField
@@ -45,6 +58,8 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
           value={values.confirmPassword}
           onChangeText={(value) => setField('confirmPassword', value)}
           error={errors.confirmPassword}
+          onBlur={() => touchField('confirmPassword')}
+          editable={!blocked}
         />
       )}
       {mode === 'register' ? (
@@ -74,8 +89,38 @@ export function AuthForm({ mode }: { mode: 'login' | 'register' }) {
       <Button
         title={mode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản'}
         loading={busy}
-        onPress={() => void submit()}
+        disabled={!canSubmit || social.busy}
+        onPress={() => {
+          if (!social.busy) void submit();
+        }}
       />
+      <Text style={[ui.body, { textAlign: 'center' }]}>Hoặc</Text>
+      <SocialProviderButtons
+        options={socialOptions.options}
+        disabled={blocked || socialOptions.loading || socialOptions.needsBuild}
+        pending={social.provider}
+        onSelect={(provider) => void social.signIn(provider)}
+      />
+      {socialOptions.needsBuild && (
+        <Text style={ui.body}>
+          Đăng nhập Google/Telegram dùng trên bản cài thử MoneyMate hoặc web.
+        </Text>
+      )}
+      {!!social.error && (
+        <Text accessibilityRole="alert" style={ui.error}>
+          {social.error}
+        </Text>
+      )}
+      {!!socialOptions.error && (
+        <>
+          <Text style={ui.error}>{socialOptions.error}</Text>
+          <Button
+            title="Tải lại phương thức đăng nhập"
+            variant="text"
+            onPress={() => void socialOptions.reload()}
+          />
+        </>
+      )}
       <Text style={{ color: colors.muted, fontSize: 11, lineHeight: 17 }}>
         {APP_CONFIG.authNotice}
       </Text>

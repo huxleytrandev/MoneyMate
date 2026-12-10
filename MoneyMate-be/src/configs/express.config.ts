@@ -26,7 +26,7 @@ export function createApplication(options: ApplicationConfig) {
       ? createAuth(database, { ...options.auth, frontendBaseUrl })
       : undefined;
   // Better Auth reads the request stream before express.json().
-  if (auth) mountAuthRoutes(app, auth);
+  if (auth) mountAuthRoutes(app, auth, options.auth?.social);
   app.use(json({ limit: '1mb' }));
   if (database) app.use(createTelegramWebhookRoutes(database, telegramSettings()));
   app.get(ROUTES.OPENAPI, (_request, response) => {

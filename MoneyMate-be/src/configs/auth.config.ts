@@ -1,3 +1,5 @@
+import { socialAuthSettings } from './social-auth.config.ts';
+import { googleSocialProviders, telegramLoginPlugin } from './social-providers.config.ts';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from '@better-auth/drizzle-adapter';
 import { expo } from '@better-auth/expo';
@@ -9,7 +11,11 @@ import {
   AuthVerificationModel,
 } from '../models/index.ts';
 import { USER } from '../constants/user.constant.ts';
-import { registerValidation, loginValidation } from '../validations/auth.validation.ts';
+import {
+  registerValidation,
+  loginValidation,
+  emailValidation,
+} from '../validations/auth.validation.ts';
 import { displayNameValidation, timezoneValidation } from '../validations/auth.validation.ts';
 import { hashPassword, verifyPassword } from '../utils/password.ts';
 import { authLifecycleService } from '../services/auth-lifecycle.service.ts';
@@ -35,6 +41,7 @@ function validateSignIn(body: Record<string, unknown>) {
 }
 export function createAuth(database: Database, config: AuthConfig) {
   const lifecycle = authLifecycleService(database);
+  const social = config.social ?? socialAuthSettings();
   return betterAuth({
     appName: 'MoneyMate',
     baseURL: config.baseURL,
@@ -76,8 +83,22 @@ export function createAuth(database: Database, config: AuthConfig) {
       // Account deletion is exposed through /users/me to delete financial records atomically.
       deleteUser: { enabled: false },
     },
-    session: { expiresIn: 60 * 60 * 24 * USER.sessionDays, cookieCache: { enabled: false } },
-    plugins: [expo()],
+    session: {
+      freshAge: 5 * 60,
+      expiresIn: 60 * 60 * 24 * USER.sessionDays,
+      cookieCache: { enabled: false },
+    },
+    socialProviders: googleSocialProviders(social),
+    account: {
+      encryptOAuthTokens: true,
+      accountLinking: {
+        enabled: true,
+        disableImplicitLinking: true,
+        trustedProviders: ['google', 'telegram'],
+        allowDifferentEmails: true,
+      },
+    },
+    plugins: [telegramLoginPlugin(social), expo()],
     rateLimit: { enabled: true, window: 60, max: 100 },
     logger: { disabled: true },
     databaseHooks: {
@@ -100,6 +121,11 @@ export function createAuth(database: Database, config: AuthConfig) {
     },
     hooks: {
       before: createAuthMiddleware(async (context) => {
+        if (context.path === '/change-email') {
+          const result = emailValidation.safeParse(context.body.newEmail);
+          if (!result.success)
+            throw new APIError('BAD_REQUEST', { message: result.error.issues[0].message });
+        }
         if (context.path === '/sign-up/email')
           return { context: { body: validateSignUp(context.body) } };
         if (context.path === '/sign-in/email')

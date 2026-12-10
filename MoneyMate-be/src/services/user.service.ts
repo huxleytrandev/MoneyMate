@@ -1,3 +1,4 @@
+import { accountAccessService } from './account-access.service.ts';
 import { telegramPrivacyRepository } from '../repositories/telegram-privacy.repository.ts';
 import { profileService } from './profile.service.ts';
 import { fromNodeHeaders } from 'better-auth/node';
@@ -48,5 +49,13 @@ export function userService(database: Database, auth: Authentication) {
   async function updateProfile(userId: string, body: unknown) {
     return users.updateProfile(userId, body);
   }
-  return { remove, verifyPassword, profile, updateProfile };
+  const access = accountAccessService(database, auth);
+  return {
+    remove,
+    verifyPassword,
+    profile,
+    updateProfile,
+    security: access.status,
+    setInitialPassword: access.setInitialPassword,
+  };
 }

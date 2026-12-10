@@ -1,3 +1,4 @@
+import { AUTH_LINKS } from '@/constants/auth.constant';
 import { createAuthClient } from 'better-auth/react';
 import { inferAdditionalFields } from 'better-auth/client/plugins';
 import { expoClient } from '@better-auth/expo/client';
@@ -8,7 +9,7 @@ export const authClient = createAuthClient({
   fetchOptions: { timeout: 20000 },
   plugins: [
     expoClient({
-      scheme: 'moneymate',
+      scheme: AUTH_LINKS.scheme,
       storagePrefix: 'moneymate-auth',
       cookiePrefix: 'moneymate',
       storage: SecureStore,

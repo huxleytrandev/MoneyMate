@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2070" height="1537" viewBox="0 0 2070 1537" role="img"><title>MoneyMate · ERD telegram · 02/11/2026</title><rect width="100%" height="100%" fill="white"/><defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#52786c"/></marker></defs>
+<text x="35" y="40" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#18332f">MoneyMate · ERD telegram · 02/11/2026</text>
+<text x="35" y="74" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">Nền trắng · PK/FK theo schema 0010_snapshot.json · Mũi tên tham chiếu được ghi tại chân mỗi bảng để tránh đường chồng cột</text>
+<rect x="35" y="112" width="650" height="448" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="35" y="112" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="51" y="145" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">users</text>
+<text x="51" y="191" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="340" y="191" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="572" y="191" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="51" y="218" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">email</text>
+<text x="340" y="218" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">varchar(254)</text>
+<text x="572" y="218" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="245" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">display_name</text>
+<text x="340" y="245" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">varchar(100)</text>
+<text x="572" y="245" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="272" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">email_verified</text>
+<text x="340" y="272" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">boolean</text>
+<text x="572" y="272" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="299" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">image</text>
+<text x="340" y="299" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="299" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="326" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">gender</text>
+<text x="340" y="326" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="326" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="353" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">date_of_birth</text>
+<text x="340" y="353" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">date</text>
+<text x="572" y="353" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="380" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">avatar_data</text>
+<text x="340" y="380" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="380" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="407" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">password_hash</text>
+<text x="340" y="407" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="407" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="51" y="434" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">timezone</text>
+<text x="340" y="434" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="434" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="461" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="340" y="461" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="461" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="488" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">updated_at</text>
+<text x="340" y="488" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="488" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<rect x="715" y="112" width="650" height="448" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="715" y="112" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="731" y="145" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">telegram_links</text>
+<text x="731" y="191" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">bot_id</text>
+<text x="1020" y="191" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="191" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="218" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="1020" y="218" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1252" y="218" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="731" y="245" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">user_id</text>
+<text x="1020" y="245" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1252" y="245" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="731" y="272" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">telegram_user_id</text>
+<text x="1020" y="272" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="272" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="299" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">chat_id</text>
+<text x="1020" y="299" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="299" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="326" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">username</text>
+<text x="1020" y="326" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="326" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="731" y="353" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">display_name</text>
+<text x="1020" y="353" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="353" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="380" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="1020" y="380" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="380" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="419" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id)</text>
+<text x="731" y="435" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ users(id) · cascade</text>
+<rect x="1395" y="112" width="650" height="448" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="1395" y="112" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="1411" y="145" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">telegram_link_requests</text>
+<text x="1411" y="191" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">bot_id</text>
+<text x="1700" y="191" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1932" y="191" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="218" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="1700" y="218" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1932" y="218" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="1411" y="245" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">user_id</text>
+<text x="1700" y="245" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1932" y="245" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="1411" y="272" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">token_hash</text>
+<text x="1700" y="272" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1932" y="272" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="299" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">expires_at</text>
+<text x="1700" y="299" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1932" y="299" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="326" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="1700" y="326" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1932" y="326" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="353" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">telegram_user_id</text>
+<text x="1700" y="353" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1932" y="353" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="1411" y="380" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">chat_id</text>
+<text x="1700" y="380" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1932" y="380" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="1411" y="407" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">username</text>
+<text x="1700" y="407" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1932" y="407" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="1411" y="434" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">display_name</text>
+<text x="1700" y="434" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1932" y="434" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="1411" y="473" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id)</text>
+<text x="1411" y="489" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ users(id) · cascade</text>
+<rect x="35" y="595" width="650" height="375" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="35" y="595" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="51" y="628" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">telegram_conversations</text>
+<text x="51" y="674" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">link_id</text>
+<text x="340" y="674" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="572" y="674" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK FK NN</text>
+<text x="51" y="701" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">intent</text>
+<text x="340" y="701" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">jsonb</text>
+<text x="572" y="701" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="728" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">awaiting</text>
+<text x="340" y="728" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="728" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="755" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">expires_at</text>
+<text x="340" y="755" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="755" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="794" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (link_id)</text>
+<text x="51" y="810" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ telegram_links(id) · cascade</text>
+<rect x="715" y="595" width="650" height="375" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="715" y="595" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="731" y="628" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">telegram_actions</text>
+<text x="731" y="674" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="1020" y="674" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1252" y="674" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="731" y="701" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">link_id</text>
+<text x="1020" y="701" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1252" y="701" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NN</text>
+<text x="731" y="728" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">source_key</text>
+<text x="1020" y="728" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="728" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="755" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">operation</text>
+<text x="1020" y="755" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">jsonb</text>
+<text x="1252" y="755" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="782" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">status</text>
+<text x="1020" y="782" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="782" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="809" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">result_text</text>
+<text x="1020" y="809" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="809" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NULL</text>
+<text x="731" y="836" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">expires_at</text>
+<text x="1020" y="836" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="836" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="863" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="1020" y="863" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1252" y="863" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="731" y="902" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (link_id)</text>
+<text x="731" y="918" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ telegram_links(id) · cascade</text>
+<rect x="1395" y="595" width="650" height="375" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="1395" y="595" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="1411" y="628" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">telegram_inbox</text>
+<text x="1411" y="674" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">user_id</text>
+<text x="1700" y="674" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="1932" y="674" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NULL</text>
+<text x="1411" y="701" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">bot_id</text>
+<text x="1700" y="701" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1932" y="701" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="1411" y="728" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">update_id</text>
+<text x="1700" y="728" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">bigint</text>
+<text x="1932" y="728" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="1411" y="755" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">payload</text>
+<text x="1700" y="755" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">jsonb</text>
+<text x="1932" y="755" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="782" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">status</text>
+<text x="1700" y="782" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1932" y="782" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="809" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">attempts</text>
+<text x="1700" y="809" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">integer</text>
+<text x="1932" y="809" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="836" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">available_at</text>
+<text x="1700" y="836" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1932" y="836" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="863" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="1700" y="863" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="1932" y="863" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="1411" y="902" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id)</text>
+<text x="1411" y="918" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ users(id) · cascade</text>
+<rect x="35" y="1005" width="650" height="402" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="35" y="1005" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="51" y="1038" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">telegram_outbox</text>
+<text x="51" y="1084" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">user_id</text>
+<text x="340" y="1084" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="572" y="1084" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK NULL</text>
+<text x="51" y="1111" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">id</text>
+<text x="340" y="1111" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">uuid</text>
+<text x="572" y="1111" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="51" y="1138" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">bot_id</text>
+<text x="340" y="1138" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="1138" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="1165" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">source_key</text>
+<text x="340" y="1165" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="1165" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="1192" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">outgoing</text>
+<text x="340" y="1192" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">jsonb</text>
+<text x="572" y="1192" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="1219" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">status</text>
+<text x="340" y="1219" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="572" y="1219" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="1246" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">attempts</text>
+<text x="340" y="1246" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">integer</text>
+<text x="572" y="1246" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="1273" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">available_at</text>
+<text x="340" y="1273" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="1273" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="1300" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">created_at</text>
+<text x="340" y="1300" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">timestamptz</text>
+<text x="572" y="1300" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="51" y="1339" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">FK (user_id)</text>
+<text x="51" y="1355" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">→ users(id) · cascade</text>
+<rect x="715" y="1005" width="650" height="402" rx="9" fill="#ffffff" stroke="#bed2ca"/>
+<rect x="715" y="1005" width="650" height="51" rx="9" fill="#eaf4f0" stroke="#bed2ca"/>
+<text x="731" y="1038" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="#18332f">telegram_bot_state</text>
+<text x="731" y="1084" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#18332f">bot_id</text>
+<text x="1020" y="1084" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">text</text>
+<text x="1252" y="1084" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">PK NN</text>
+<text x="731" y="1111" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#18332f">next_offset</text>
+<text x="1020" y="1111" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#18332f">bigint</text>
+<text x="1252" y="1111" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#386c9d">NN</text>
+<text x="35" y="1457" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#18332f">PK ghép/UQ/CHECK/index và ý nghĩa từng cột: docs/database-reference.md. Cardinality đầy đủ: erd-telegram.mmd.</text>
+<text x="35" y="1485" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#18332f">users xuất hiện ở nhiều nhóm nhưng là cùng một bảng. auth_verifications và telegram_bot_state không có FK user.</text>
+</svg>
